@@ -1,0 +1,109 @@
+# Turing Machine Recognizer: L = {a^n b^n | n ≥ 1}
+# This TM recognizes strings with equal numbers of 'a's followed by 'b's
+#
+# Algorithm:
+# 1. Mark first 'a' with 'X', scan right to find first 'b', mark with 'Y'
+# 2. Return to leftmost unmarked 'a', repeat step 1
+# 3. If all symbols are marked and pattern is valid, accept
+# 4. Reject if pattern is invalid (e.g., b before a, unequal counts)
+
+mt:
+  states: [q0, q1, q2, q3, q4, qaccept, qreject]
+  input_alphabet: [a, b]
+  tape_alphabet: [a, b, X, Y, B]
+  initial_state: q0
+  accept_states: [qaccept]
+  
+  transitions:
+    # State q0: Initial state, check for X (already processed 'a') or 'a'
+    - state: q0
+      read: [X]
+      write: [X]
+      move: R
+      next: q0
+    
+    - state: q0
+      read: [a]
+      write: [X]
+      move: R
+      next: q1
+    
+    - state: q0
+      read: [Y]
+      write: [Y]
+      move: R
+      next: q3
+    
+    # State q1: Scanning right past 'a's to find first 'b'
+    - state: q1
+      read: [a]
+      write: [a]
+      move: R
+      next: q1
+    
+    - state: q1
+      read: [Y]
+      write: [Y]
+      move: R
+      next: q1
+    
+    - state: q1
+      read: [b]
+      write: [Y]
+      move: L
+      next: q2
+    
+    # State q2: Return to left, find next unmarked 'a'
+    - state: q2
+      read: [a]
+      write: [a]
+      move: L
+      next: q2
+    
+    - state: q2
+      read: [Y]
+      write: [Y]
+      move: L
+      next: q2
+    
+    - state: q2
+      read: [X]
+      write: [X]
+      move: R
+      next: q0
+    
+    # State q3: Check if all b's are marked (only Y's and B remaining)
+    - state: q3
+      read: [Y]
+      write: [Y]
+      move: R
+      next: q3
+    
+    - state: q3
+      read: [B]
+      write: [B]
+      move: R
+      next: qaccept
+    
+    # State q4: Rejection handling (not used in this design but available)
+    - state: q4
+      read: [a, b, X, Y, B]
+      write: [a, b, X, Y, B]
+      move: R
+      next: qreject
+
+inputs:
+  # Valid strings (should be accepted)
+  - "aabb"
+  - "aaabbb"
+  - "aaaabbbb"
+  - "aaaaabbbbb"
+  
+  # Invalid strings (should be rejected)
+  - "ab"       # Only one pair (edge case, might accept depending on impl)
+  - "aab"
+  - "abb"
+  - "aaabb"
+  - "aabbb"
+  - "ba"
+  - "abab"

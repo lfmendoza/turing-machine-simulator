@@ -1,0 +1,716 @@
+# Turing Machine Transformer: String Reversal
+# This TM transforms input w into w^R (reversed string)
+# Example: "abcde" → "edcba"
+#
+# Algorithm (standard approach):
+# 1. Mark the first unmarked character (convert to uppercase: 'a'→'A', 'b'→'P', etc.)
+# 2. Move right to the end of the string (find blank B)
+# 3. Write the marked character (lowercase) at the end
+# 4. Move left back to the beginning
+# 5. Erase the original marked character (uppercase to blank)
+# 6. Repeat until all characters are processed
+# 7. Move the reversed string to the beginning
+# 8. Result is the reversed string
+
+mt:
+  states: [q0, q1, q1b, q1c, q2, q2b, q2c, q3, q3b, q3c, q4, q4b, q4c, q5, q5b, q5c, q6, q6b, q6c, q7, q7b, q7c, q8, q8b, q8c, q9, q9b, q9c, q10, q10b, q10c, q11, q11b, q11c, q12, q12b, q12c, q13, q13b, q13c, q14, q14b, q14c, q15, q16, q17, q18, q18a, q18b, q18c, q18d, q18e, q18n1, q18n2, q18n3, q18n4, q18n5, q18h, q18l, q18o, q18r, qaccept]
+  input_alphabet: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+  tape_alphabet: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N, B]
+  initial_state: q0
+  accept_states: [qaccept]
+  
+  transitions:
+    # State q0: Find first unmarked character and mark it (convert to uppercase)
+    - state: q0
+      read: [a]
+      write: [A]
+      move: R
+      next: q1
+    
+    - state: q0
+      read: [b]
+      write: [P]
+      move: R
+      next: q2
+    
+    - state: q0
+      read: [c]
+      write: [C]
+      move: R
+      next: q3
+    
+    - state: q0
+      read: [d]
+      write: [D]
+      move: R
+      next: q4
+    
+    - state: q0
+      read: [e]
+      write: [E]
+      move: R
+      next: q5
+    
+    - state: q0
+      read: ["1"]
+      write: [I]
+      move: R
+      next: q6
+    
+    - state: q0
+      read: ["2"]
+      write: [J]
+      move: R
+      next: q7
+    
+    - state: q0
+      read: ["3"]
+      write: [K]
+      move: R
+      next: q8
+    
+    - state: q0
+      read: ["4"]
+      write: [M]
+      move: R
+      next: q9
+    
+    - state: q0
+      read: ["5"]
+      write: [N]
+      move: R
+      next: q10
+    
+    - state: q0
+      read: [h]
+      write: [H]
+      move: R
+      next: q11
+    
+    - state: q0
+      read: [l]
+      write: [L]
+      move: R
+      next: q12
+    
+    - state: q0
+      read: [o]
+      write: [O]
+      move: R
+      next: q13
+    
+    - state: q0
+      read: [r]
+      write: [R]
+      move: R
+      next: q14
+    
+    - state: q0
+      read: [A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q0
+    
+    - state: q0
+      read: [B]
+      write: [B]
+      move: L
+      next: q17
+    
+    # States q1-q14: Move right to end, write the marked character (lowercase), then return
+    # For 'a' (marked as 'A')
+    - state: q1
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q1
+    
+    - state: q1
+      read: [B]
+      write: [a]
+      move: L
+      next: q1b
+    
+    - state: q1b
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: L
+      next: q1b
+    
+    - state: q1b
+      read: [B]
+      write: [B]
+      move: R
+      next: q1c
+    
+    - state: q1c
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q1c
+    
+    - state: q1c
+      read: [B]
+      write: [B]
+      move: L
+      next: q15
+    
+    # For 'b' (marked as 'P')
+    - state: q2
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q2
+    
+    - state: q2
+      read: [B]
+      write: [b]
+      move: L
+      next: q15
+    
+    # For 'c' (marked as 'C')
+    - state: q3
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q3
+    
+    - state: q3
+      read: [B]
+      write: [c]
+      move: L
+      next: q15
+    
+    # For 'd' (marked as 'D')
+    - state: q4
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q4
+    
+    - state: q4
+      read: [B]
+      write: [d]
+      move: L
+      next: q15
+    
+    # For 'e' (marked as 'E')
+    - state: q5
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q5
+    
+    - state: q5
+      read: [B]
+      write: [e]
+      move: L
+      next: q15
+    
+    # For '1' (marked as 'I')
+    - state: q6
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q6
+    
+    - state: q6
+      read: [B]
+      write: ["1"]
+      move: L
+      next: q15
+    
+    # For '2' (marked as 'J')
+    - state: q7
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q7
+    
+    - state: q7
+      read: [B]
+      write: ["2"]
+      move: L
+      next: q15
+    
+    # For '3' (marked as 'K')
+    - state: q8
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q8
+    
+    - state: q8
+      read: [B]
+      write: ["3"]
+      move: L
+      next: q15
+    
+    # For '4' (marked as 'M')
+    - state: q9
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q9
+    
+    - state: q9
+      read: [B]
+      write: ["4"]
+      move: L
+      next: q15
+    
+    # For '5' (marked as 'N')
+    - state: q10
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q10
+    
+    - state: q10
+      read: [B]
+      write: ["5"]
+      move: L
+      next: q15
+    
+    # For 'h' (marked as 'H')
+    - state: q11
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q11
+    
+    - state: q11
+      read: [B]
+      write: [h]
+      move: L
+      next: q15
+    
+    # For 'l' (marked as 'L')
+    - state: q12
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q12
+    
+    - state: q12
+      read: [B]
+      write: [l]
+      move: L
+      next: q15
+    
+    # For 'o' (marked as 'O')
+    - state: q13
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q13
+    
+    - state: q13
+      read: [B]
+      write: [o]
+      move: L
+      next: q15
+    
+    # For 'r' (marked as 'R')
+    - state: q14
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: R
+      next: q14
+    
+    - state: q14
+      read: [B]
+      write: [r]
+      move: L
+      next: q15
+    
+    # State q15: Return to beginning
+    - state: q15
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r, A, P, C, D, E, H, L, O, R, I, J, K, M, N]
+      move: L
+      next: q15
+    
+    - state: q15
+      read: [B]
+      write: [B]
+      move: R
+      next: q16
+    
+    # State q16: Erase the marked character (uppercase to blank) and continue
+    - state: q16
+      read: [A]
+      write: [B]
+      move: R
+      next: q0
+    
+    - state: q16
+      read: [P]
+      write: [B]
+      move: R
+      next: q0
+    
+    - state: q16
+      read: [B]
+      write: [B]
+      move: R
+      next: q16
+    
+    - state: q16
+      read: [C]
+      write: [B]
+      move: R
+      next: q0
+    
+    - state: q16
+      read: [D]
+      write: [B]
+      move: R
+      next: q0
+    
+    - state: q16
+      read: [E]
+      write: [B]
+      move: R
+      next: q0
+    
+    - state: q16
+      read: [H]
+      write: [B]
+      move: R
+      next: q0
+    
+    - state: q16
+      read: [L]
+      write: [B]
+      move: R
+      next: q0
+    
+    - state: q16
+      read: [O]
+      write: [B]
+      move: R
+      next: q0
+    
+    - state: q16
+      read: [R]
+      write: [B]
+      move: R
+      next: q0
+    
+    - state: q16
+      read: [I]
+      write: [B]
+      move: R
+      next: q0
+    
+    - state: q16
+      read: [J]
+      write: [B]
+      move: R
+      next: q0
+    
+    - state: q16
+      read: [K]
+      write: [B]
+      move: R
+      next: q0
+    
+    - state: q16
+      read: [M]
+      write: [B]
+      move: R
+      next: q0
+    
+    - state: q16
+      read: [N]
+      write: [B]
+      move: R
+      next: q0
+    
+    - state: q16
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: R
+      next: q0
+    
+    # State q17: All characters processed, find the start of reversed string and move it to beginning
+    # First, find the rightmost non-blank character (start of reversed string)
+    - state: q17
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q17
+    
+    - state: q17
+      read: [B]
+      write: [B]
+      move: R
+      next: q18
+    
+    # State q18: Move reversed string to beginning by shifting left
+    # We're at the start of reversed string, copy each character to the beginning
+    - state: q18
+      read: [a]
+      write: [B]
+      move: L
+      next: q18a
+    
+    - state: q18
+      read: [b]
+      write: [B]
+      move: L
+      next: q18b
+    
+    - state: q18
+      read: [c]
+      write: [B]
+      move: L
+      next: q18c
+    
+    - state: q18
+      read: [d]
+      write: [B]
+      move: L
+      next: q18d
+    
+    - state: q18
+      read: [e]
+      write: [B]
+      move: L
+      next: q18e
+    
+    - state: q18
+      read: ["1"]
+      write: [B]
+      move: L
+      next: q18n1
+    
+    - state: q18
+      read: ["2"]
+      write: [B]
+      move: L
+      next: q18n2
+    
+    - state: q18
+      read: ["3"]
+      write: [B]
+      move: L
+      next: q18n3
+    
+    - state: q18
+      read: ["4"]
+      write: [B]
+      move: L
+      next: q18n4
+    
+    - state: q18
+      read: ["5"]
+      write: [B]
+      move: L
+      next: q18n5
+    
+    - state: q18
+      read: [h]
+      write: [B]
+      move: L
+      next: q18h
+    
+    - state: q18
+      read: [l]
+      write: [B]
+      move: L
+      next: q18l
+    
+    - state: q18
+      read: [o]
+      write: [B]
+      move: L
+      next: q18o
+    
+    - state: q18
+      read: [r]
+      write: [B]
+      move: L
+      next: q18r
+    
+    - state: q18
+      read: [B]
+      write: [B]
+      move: L
+      next: qaccept
+    
+    # States q18a-q18r: Move to beginning and write the character
+    - state: q18a
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q18a
+    
+    - state: q18a
+      read: [B]
+      write: [a]
+      move: R
+      next: q18
+    
+    - state: q18b
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q18b
+    
+    - state: q18b
+      read: [B]
+      write: [b]
+      move: R
+      next: q18
+    
+    - state: q18c
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q18c
+    
+    - state: q18c
+      read: [B]
+      write: [c]
+      move: R
+      next: q18
+    
+    - state: q18d
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q18d
+    
+    - state: q18d
+      read: [B]
+      write: [d]
+      move: R
+      next: q18
+    
+    - state: q18e
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q18e
+    
+    - state: q18e
+      read: [B]
+      write: [e]
+      move: R
+      next: q18
+    
+    - state: q18n1
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q18n1
+    
+    - state: q18n1
+      read: [B]
+      write: ["1"]
+      move: R
+      next: q18
+    
+    - state: q18n2
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q18n2
+    
+    - state: q18n2
+      read: [B]
+      write: ["2"]
+      move: R
+      next: q18
+    
+    - state: q18n3
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q18n3
+    
+    - state: q18n3
+      read: [B]
+      write: ["3"]
+      move: R
+      next: q18
+    
+    - state: q18n4
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q18n4
+    
+    - state: q18n4
+      read: [B]
+      write: ["4"]
+      move: R
+      next: q18
+    
+    - state: q18n5
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q18n5
+    
+    - state: q18n5
+      read: [B]
+      write: ["5"]
+      move: R
+      next: q18
+    
+    - state: q18h
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q18h
+    
+    - state: q18h
+      read: [B]
+      write: [h]
+      move: R
+      next: q18
+    
+    - state: q18l
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q18l
+    
+    - state: q18l
+      read: [B]
+      write: [l]
+      move: R
+      next: q18
+    
+    - state: q18o
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q18o
+    
+    - state: q18o
+      read: [B]
+      write: [o]
+      move: R
+      next: q18
+    
+    - state: q18r
+      read: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      write: [a, b, c, d, e, "1", "2", "3", "4", "5", h, l, o, r]
+      move: L
+      next: q18r
+    
+    - state: q18r
+      read: [B]
+      write: [r]
+      move: R
+      next: q18
+
+inputs:
+  - "abcde"
+  - "hello"
+  - "12345"
+  - "racecar"

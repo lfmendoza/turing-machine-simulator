@@ -1,0 +1,184 @@
+# Turing Machine Recognizer: Palindromes over {a, b}
+# This TM recognizes strings that are palindromes
+# L = {w | w = w^R, w ∈ {a, b}*}
+#
+# Algorithm:
+# 1. Mark the leftmost unmarked symbol, remember it
+# 2. Move to rightmost unmarked symbol
+# 3. Check if it matches; if yes, mark it and repeat
+# 4. If all symbols are matched, accept; otherwise reject
+#
+# More complex than a^n b^n recognizer - demonstrates advanced TM capability
+
+mt:
+  states: [q0, q1, q2, q3, q4, q5, q6, q7, q8, qaccept, qreject]
+  input_alphabet: [a, b]
+  tape_alphabet: [a, b, X, Y, B]
+  initial_state: q0
+  accept_states: [qaccept]
+  
+  transitions:
+    # State q0: Start - check first symbol
+    - state: q0
+      read: [a]
+      write: [X]
+      move: R
+      next: q1
+    
+    - state: q0
+      read: [b]
+      write: [Y]
+      move: R
+      next: q2
+    
+    - state: q0
+      read: [X, Y]
+      write: [X, Y]
+      move: R
+      next: q0
+    
+    - state: q0
+      read: [B]
+      write: [B]
+      move: L
+      next: q7
+    
+    # State q1: Marked 'a', scanning right to find last unmarked
+    # Skip already marked symbols (X, Y)
+    - state: q1
+      read: [a, b]
+      write: [a, b]
+      move: R
+      next: q1
+    
+    - state: q1
+      read: [X, Y]
+      write: [X, Y]
+      move: R
+      next: q1
+    
+    - state: q1
+      read: [B]
+      write: [B]
+      move: L
+      next: q3
+    
+    # State q2: Marked 'b', scanning right to find last unmarked
+    # Skip already marked symbols (X, Y)
+    - state: q2
+      read: [a, b]
+      write: [a, b]
+      move: R
+      next: q2
+    
+    - state: q2
+      read: [X, Y]
+      write: [X, Y]
+      move: R
+      next: q2
+    
+    - state: q2
+      read: [B]
+      write: [B]
+      move: L
+      next: q4
+    
+    # State q3: Check if rightmost unmarked is 'a' (matching first 'a')
+    # Skip already marked symbols (X, Y)
+    - state: q3
+      read: [X, Y]
+      write: [X, Y]
+      move: L
+      next: q3
+    
+    - state: q3
+      read: [a]
+      write: [X]
+      move: L
+      next: q5
+    
+    - state: q3
+      read: [b]
+      write: [b]
+      move: R
+      next: qreject
+    
+    - state: q3
+      read: [B]
+      write: [B]
+      move: R
+      next: qaccept
+    
+    # State q4: Check if rightmost unmarked is 'b' (matching first 'b')
+    # Skip already marked symbols (X, Y)
+    - state: q4
+      read: [X, Y]
+      write: [X, Y]
+      move: L
+      next: q4
+    
+    - state: q4
+      read: [b]
+      write: [Y]
+      move: L
+      next: q5
+    
+    - state: q4
+      read: [a]
+      write: [a]
+      move: R
+      next: qreject
+    
+    - state: q4
+      read: [B]
+      write: [B]
+      move: R
+      next: qaccept
+    
+    # State q5: Return to beginning
+    - state: q5
+      read: [a, b, X, Y]
+      write: [a, b, X, Y]
+      move: L
+      next: q5
+    
+    - state: q5
+      read: [B]
+      write: [B]
+      move: R
+      next: q0
+    
+    # State q7: Final check - only marked symbols should remain
+    - state: q7
+      read: [X, Y]
+      write: [X, Y]
+      move: L
+      next: q7
+    
+    - state: q7
+      read: [B]
+      write: [B]
+      move: R
+      next: qaccept
+    
+    - state: q7
+      read: [a, b]
+      write: [a, b]
+      move: R
+      next: qreject
+
+inputs:
+  # Valid palindromes (should be accepted)
+  - "abba"
+  - "aabaa"
+  - "abbba"
+  - "baaab"
+  - "ababa"
+  - "baab"
+  
+  # Non-palindromes (should be rejected)
+  - "abab"
+  - "aabb"
+  - "aaab"
+  - "abbb"
+  - "babb"

@@ -1,0 +1,21 @@
+# Turing Machine Simulator - Dependencies
+# Python 3.8+
+
+# Core dependency (only external requirement)
+pyyaml>=6.0,<7.0
+
+# Development dependencies (optional)
+# Install with: pip install -r requirements-dev.txt
+
+# Testing
+# pytest>=7.0.0
+# pytest-cov>=4.0.0
+
+# Code quality
+# pylint>=2.15.0
+# mypy>=1.0.0
+# black>=22.0.0
+
+# Documentation
+# sphinx>=5.0.0
+# sphinx-rtd-theme>=1.0.0
